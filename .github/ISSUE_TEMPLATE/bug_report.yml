@@ -1,0 +1,58 @@
+name: Bug report
+description: Something is broken
+labels: [bug, triage]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Clear and concise description of the bug.
+      placeholder: When I call `twocaptcha_solve_recaptcha` with X, I get Y instead of Z.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      description: Minimal steps to reproduce.
+      placeholder: |
+        1. `claude mcp add 2captcha -- python -m twocaptcha_mcp`
+        2. Prompt: "Use twocaptcha_solve_recaptcha with sitekey=..."
+        3. Error: ...
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: twocaptcha-mcp version
+      placeholder: 0.2.0
+    validations:
+      required: true
+
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version
+      placeholder: 3.11.10
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs / stderr output
+      render: shell

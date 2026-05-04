@@ -1,0 +1,38 @@
+[Unit]
+Description=2Captcha MCP — Pingback Receiver
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=twocaptcha-mcp
+Group=twocaptcha-mcp
+WorkingDirectory=/opt/twocaptcha-mcp
+Environment=2Captcha_API_KEY=REPLACE_ME
+Environment=TWOCAPTCHA_WEBHOOK_HOST=127.0.0.1
+Environment=TWOCAPTCHA_WEBHOOK_PORT=8787
+Environment=TWOCAPTCHA_WEBHOOK_DB_PATH=/var/lib/twocaptcha-mcp/pingback.db
+Environment=TWOCAPTCHA_WEBHOOK_PUBLIC_URL=https://REPLACE_ME.example.com/2captcha/pingback
+# Optional: Environment=TWOCAPTCHA_WEBHOOK_SECRET=REPLACE_WITH_RANDOM_HEX
+ExecStart=/opt/twocaptcha-mcp/venv/bin/twocaptcha-mcp-webhook
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=10
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/twocaptcha-mcp
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictRealtime=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+
+[Install]
+WantedBy=multi-user.target
