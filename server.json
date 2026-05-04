@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.aruxojuyu665/twocaptcha-mcp",
+  "title": "2Captcha MCP",
+  "description": "MCP server exposing the full 2Captcha API (43 tools) to Claude Code: 31 captcha solvers, 5 management, 3 pingback CRUD, 3 webhook event-store, 1 composite solve-and-wait. Built on the official 2captcha-python AsyncTwoCaptcha SDK with strict pydantic v2 schemas.",
+  "repository": {
+    "url": "https://github.com/aruxojuyu665/2Captcha-MCP",
+    "source": "github"
+  },
+  "version": "0.6.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "twocaptcha-mcp",
+      "version": "0.6.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "2Captcha_API_KEY",
+          "description": "2Captcha account API key (https://2captcha.com/setting)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
