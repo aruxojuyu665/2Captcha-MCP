@@ -3,6 +3,20 @@
 All notable changes to this project are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/).
 
+## [0.6.1] - 2026-05-05
+
+Patch release. Adds the official MCP Registry cross-verification marker to the README so the registry can confirm PyPI ownership of the `twocaptcha-mcp` package.
+
+### Changed
+
+- `README.md` footer carries the line `mcp-name: io.github.aruxojuyu665/twocaptcha-mcp` (small subscript block at the bottom). Required by `registry.modelcontextprotocol.io` to authorise publishes under the `io.github.aruxojuyu665/*` namespace against PyPI's `twocaptcha-mcp` package.
+- Version bumped to `0.6.1` in `twocaptcha_mcp/__init__.py`, `pyproject.toml`, and `server.json`.
+
+### Verified
+
+- Quality gates unchanged from 0.6.0: `pytest --cov-fail-under=92` (157 passed, 93.37 % branch), `ruff check . && ruff format --check .` clean, `mypy --strict twocaptcha_mcp` clean.
+- `mcp-publisher validate` against `registry.modelcontextprotocol.io` reports `server.json is valid`.
+
 ## [0.6.0] - 2026-05-05
 
 First public release. Replaces all `OWNER` placeholders with the actual GitHub owner, consolidates the publish playbook, and ships the source-of-truth `server.json` for the official MCP Registry.

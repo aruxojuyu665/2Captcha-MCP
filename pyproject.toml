@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "twocaptcha-mcp"
-version = "0.6.0"
+version = "0.6.1"
 description = "MCP server exposing the full 2Captcha API surface (~31 captcha types + management + pingback CRUD) to Claude Code"
 readme = "README.md"
 requires-python = ">=3.11"

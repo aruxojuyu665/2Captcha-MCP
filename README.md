@@ -179,3 +179,7 @@ See [SECURITY.md](SECURITY.md). Vulnerabilities are reported privately via GitHu
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+---
+
+<sub>Registry verification — `mcp-name: io.github.aruxojuyu665/twocaptcha-mcp`</sub>
