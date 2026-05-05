@@ -60,7 +60,7 @@ jobs:
           pytest --cov=twocaptcha_mcp --cov-branch --cov-report=xml --cov-fail-under=92
       - name: Upload coverage to Codecov
         if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v6
         with:
           files: coverage.xml
           fail_ci_if_error: false
