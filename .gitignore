@@ -48,3 +48,7 @@ docs/todo/
 docs/reports/
 docs/userdocs/
 .bin/
+
+# One-shot release-notes scratch files used to feed `gh release create --notes-file`.
+# Never meant to be tracked.
+.release-notes-*.md
